@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "AcademicPost": {
+      "title": "Academic Post",
+      "description": "Published or draft academic resource post for GCUF students.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 3, "maxLength": 160, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["notes", "past_papers", "results", "scholarships", "admissions"] },
+        "department": { "type": "string", "maxLength": 120 },
+        "degreeProgram": { "type": "string", "maxLength": 120 },
+        "semester": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 140 },
+        "academicYear": { "type": "string", "maxLength": 30 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "content": { "type": "string", "minLength": 20, "maxLength": 30000 },
+        "pdfUrl": { "type": "string", "maxLength": 500 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "sourceReference": { "type": "string", "maxLength": 250 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "metaDescription": { "type": "string", "maxLength": 320 },
+        "focusKeyword": { "type": "string", "maxLength": 120 },
+        "directAnswer": { "type": "string", "maxLength": 600 },
+        "keyTakeaways": { "type": "array", "description": "Up to 10 structured GEO takeaway points" },
+        "faqs": { "type": "array", "description": "Up to 8 AEO question and answer pairs" },
+        "entityTags": { "type": "array", "description": "Up to 10 GEO academic entity tags" },
+        "keywords": { "type": "array", "description": "Up to 15 keywords" },
+        "isPublished": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "category", "department", "degreeProgram", "semester", "description", "content", "isPublished", "authorUid", "createdAt", "updatedAt"]
+    },
+    "TaxonomyItem": {
+      "title": "Academic Taxonomy Item",
+      "description": "Managed department, degree program, or semester entry.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["department", "program", "semester"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "programName": { "type": "string", "maxLength": 120 },
+        "semesterLabel": { "type": "string", "maxLength": 40 },
+        "code": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "name", "createdAt"]
+    },
+    "MissingResourceRequest": {
+      "title": "Missing Resource Request",
+      "description": "Student-submitted request for an unavailable academic resource.",
+      "type": "object",
+      "properties": {
+        "requestCode": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "requestedResource": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "degreeProgram": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "semester": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "resourceType": { "type": "string", "enum": ["notes", "past_papers", "results", "scholarships", "admissions"] },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "fingerprint": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "isDuplicate": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed", "rejected"] },
+        "emailStatus": { "type": "string", "enum": ["pending", "sent", "failed", "suppressed_duplicate"] },
+        "emailError": { "type": "string", "maxLength": 400 },
+        "fulfilledPostId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestCode", "requestedResource", "department", "degreeProgram", "semester", "resourceType", "fingerprint", "isDuplicate", "status", "emailStatus", "createdAt", "updatedAt"]
+    },
+    "RequestSummary": {
+      "title": "Non-PII Request Duplicate Summary",
+      "description": "Publicly checkable duplicate fingerprint counter without student PII.",
+      "type": "object",
+      "properties": {
+        "fingerprint": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "requestedResource": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "resourceType": { "type": "string", "enum": ["notes", "past_papers", "results", "scholarships", "admissions"] },
+        "count": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fingerprint", "requestedResource", "resourceType", "count", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "Public Website Settings",
+      "description": "Portal branding, social links, and hero configuration.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "heroImageUrl": { "type": "string", "maxLength": 500 },
+        "whatsappChannelUrl": { "type": "string", "maxLength": 500 },
+        "facebookUrl": { "type": "string", "maxLength": 500 },
+        "youtubeUrl": { "type": "string", "maxLength": 500 },
+        "telegramUrl": { "type": "string", "maxLength": 500 },
+        "heroTitle": { "type": "string", "maxLength": 180 },
+        "heroSubtitle": { "type": "string", "maxLength": 180 },
+        "heroDescription": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "tagline", "heroTitle", "heroSubtitle", "heroDescription", "updatedAt"]
+    },
+    "PrivateSettings": {
+      "title": "Private Admin Notification Settings",
+      "description": "Administrator notification email and alert mode.",
+      "type": "object",
+      "properties": {
+        "adminNotificationEmail": { "type": "string", "maxLength": 160 },
+        "emailNotificationMode": { "type": "string", "enum": ["immediate", "daily_summary", "both"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminNotificationEmail", "emailNotificationMode", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/AcademicPost" },
+      "description": "Academic notes, past papers, results, scholarships, and admissions posts."
+    },
+    "/taxonomy/{itemId}": {
+      "schema": { "$ref": "#/entities/TaxonomyItem" },
+      "description": "Departments, degree programs, semesters, and subjects."
+    },
+    "/missing_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/MissingResourceRequest" },
+      "description": "Student missing-resource requests with optional student email (admin-readable only)."
+    },
+    "/request_summaries/{fingerprint}": {
+      "schema": { "$ref": "#/entities/RequestSummary" },
+      "description": "PII-free duplicate request counters keyed by SHA-256 fingerprint."
+    },
+    "/settings/site": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public portal branding and social links."
+    },
+    "/settings/private": {
+      "schema": { "$ref": "#/entities/PrivateSettings" },
+      "description": "Admin-only email notification settings."
+    }
+  }
+}

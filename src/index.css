@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy: #06285D;
+  --color-navy-deep: #031B43;
+  --color-brand-green: #078B4C;
+  --color-brand-gold: #FFC928;
+  --color-light-blue: #F4F8FF;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "GCUF Knowledge Tree",
+  "description": "Your Complete Academic Resource Hub for Government College University Faisalabad (GCUF) — Notes, Past Papers, Results, Scholarships, Admissions, Academic Tools, and AI Academic Search Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,253 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core identity & validation primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'saqlainriaz240@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCategory(cat) {
+      return cat in ['notes', 'past_papers', 'results', 'scholarships', 'admissions'];
+    }
+
+    function isValidPost(data) {
+      return data.keys().hasAll([
+          'slug', 'title', 'category', 'department', 'degreeProgram',
+          'semester', 'description', 'content', 'isPublished',
+          'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'slug', 'title', 'category', 'department', 'degreeProgram',
+          'semester', 'subject', 'academicYear', 'description', 'content',
+          'pdfUrl', 'thumbnailUrl', 'sourceReference', 'authorName',
+          'seoTitle', 'metaDescription', 'focusKeyword', 'directAnswer',
+          'keyTakeaways', 'faqs', 'entityTags', 'keywords',
+          'isPublished', 'publishedAt', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.slug is string && data.slug.size() >= 3 && data.slug.size() <= 160 && data.slug.matches('^[a-z0-9-]+$')
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 200
+        && isValidCategory(data.category)
+        && data.department is string && data.department.size() <= 120
+        && data.degreeProgram is string && data.degreeProgram.size() <= 120
+        && data.semester is string && data.semester.size() <= 40
+        && (!('subject' in data) || (data.subject is string && data.subject.size() <= 140))
+        && (!('academicYear' in data) || (data.academicYear is string && data.academicYear.size() <= 30))
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 500
+        && data.content is string && data.content.size() >= 20 && data.content.size() <= 30000
+        && (!('pdfUrl' in data) || (data.pdfUrl is string && data.pdfUrl.size() <= 500))
+        && (!('thumbnailUrl' in data) || (data.thumbnailUrl is string && data.thumbnailUrl.size() <= 500))
+        && (!('sourceReference' in data) || (data.sourceReference is string && data.sourceReference.size() <= 250))
+        && (!('authorName' in data) || (data.authorName is string && data.authorName.size() <= 100))
+        && (!('seoTitle' in data) || (data.seoTitle is string && data.seoTitle.size() <= 160))
+        && (!('metaDescription' in data) || (data.metaDescription is string && data.metaDescription.size() <= 320))
+        && (!('focusKeyword' in data) || (data.focusKeyword is string && data.focusKeyword.size() <= 120))
+        && (!('directAnswer' in data) || (data.directAnswer is string && data.directAnswer.size() <= 600))
+        && (!('keyTakeaways' in data) || (data.keyTakeaways is list && data.keyTakeaways.size() <= 10 && (data.keyTakeaways.size() == 0 || data.keyTakeaways[0] is string)))
+        && (!('faqs' in data) || (data.faqs is list && data.faqs.size() <= 8 && (data.faqs.size() == 0 || (data.faqs[0] is map && data.faqs[0].keys().hasAll(['question', 'answer']) && data.faqs[0].keys().hasOnly(['question', 'answer']) && data.faqs[0].question is string && data.faqs[0].answer is string))))
+        && (!('entityTags' in data) || (data.entityTags is list && data.entityTags.size() <= 10 && (data.entityTags.size() == 0 || data.entityTags[0] is string)))
+        && (!('keywords' in data) || (data.keywords is list && data.keywords.size() <= 15 && (data.keywords.size() == 0 || data.keywords[0] is string)))
+        && data.isPublished is bool
+        && (!('publishedAt' in data) || (data.publishedAt is string && data.publishedAt.size() <= 40))
+        && data.authorUid is string && data.authorUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTaxonomy(data) {
+      return data.keys().hasAll(['type', 'name', 'createdAt'])
+        && data.keys().hasOnly(['type', 'name', 'departmentName', 'programName', 'semesterLabel', 'code', 'createdAt'])
+        && data.type in ['department', 'program', 'semester', 'subject']
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && (!('departmentName' in data) || (data.departmentName is string && data.departmentName.size() <= 120))
+        && (!('programName' in data) || (data.programName is string && data.programName.size() <= 120))
+        && (!('semesterLabel' in data) || (data.semesterLabel is string && data.semesterLabel.size() <= 40))
+        && (!('code' in data) || (data.code is string && data.code.size() <= 30))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMissingRequest(data) {
+      return data.keys().hasAll([
+          'requestCode', 'requestedResource', 'department', 'degreeProgram',
+          'semester', 'resourceType', 'fingerprint', 'isDuplicate',
+          'status', 'emailStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'requestCode', 'requestedResource', 'department', 'degreeProgram',
+          'semester', 'resourceType', 'studentEmail', 'fingerprint',
+          'isDuplicate', 'status', 'emailStatus', 'emailError',
+          'fulfilledPostId', 'createdAt', 'updatedAt'
+        ])
+        && data.requestCode is string && data.requestCode.size() >= 5 && data.requestCode.size() <= 40
+        && data.requestedResource is string && data.requestedResource.size() >= 3 && data.requestedResource.size() <= 200
+        && data.department is string && data.department.size() >= 2 && data.department.size() <= 120
+        && data.degreeProgram is string && data.degreeProgram.size() >= 2 && data.degreeProgram.size() <= 120
+        && data.semester is string && data.semester.size() >= 1 && data.semester.size() <= 40
+        && isValidCategory(data.resourceType)
+        && (!('studentEmail' in data) || (data.studentEmail is string && data.studentEmail.size() <= 160))
+        && data.fingerprint is string && data.fingerprint.size() >= 8 && data.fingerprint.size() <= 128 && data.fingerprint.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.isDuplicate is bool
+        && data.status in ['pending', 'in_progress', 'completed', 'rejected']
+        && data.emailStatus in ['pending', 'sent', 'failed', 'suppressed_duplicate']
+        && (!('emailError' in data) || (data.emailError is string && data.emailError.size() <= 400))
+        && (!('fulfilledPostId' in data) || (data.fulfilledPostId is string && data.fulfilledPostId.size() <= 128))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRequestSummary(data, fingerprint) {
+      return data.keys().hasAll(['fingerprint', 'requestedResource', 'resourceType', 'count', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['fingerprint', 'requestedResource', 'resourceType', 'count', 'status', 'createdAt', 'updatedAt'])
+        && data.fingerprint == fingerprint
+        && data.requestedResource is string && data.requestedResource.size() >= 3 && data.requestedResource.size() <= 200
+        && isValidCategory(data.resourceType)
+        && data.count is int && data.count >= 1 && data.count <= 100000
+        && data.status in ['pending', 'in_progress', 'completed', 'rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['siteName', 'tagline', 'heroTitle', 'heroSubtitle', 'heroDescription', 'updatedAt'])
+        && data.keys().hasOnly([
+          'siteName', 'tagline', 'logoUrl', 'heroImageUrl',
+          'whatsappChannelUrl', 'facebookUrl', 'youtubeUrl', 'telegramUrl',
+          'heroTitle', 'heroSubtitle', 'heroDescription', 'updatedAt'
+        ])
+        && data.siteName is string && data.siteName.size() >= 2 && data.siteName.size() <= 100
+        && data.tagline is string && data.tagline.size() <= 120
+        && (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 500))
+        && (!('heroImageUrl' in data) || (data.heroImageUrl is string && data.heroImageUrl.size() <= 500))
+        && (!('whatsappChannelUrl' in data) || (data.whatsappChannelUrl is string && data.whatsappChannelUrl.size() <= 500))
+        && (!('facebookUrl' in data) || (data.facebookUrl is string && data.facebookUrl.size() <= 500))
+        && (!('youtubeUrl' in data) || (data.youtubeUrl is string && data.youtubeUrl.size() <= 500))
+        && (!('telegramUrl' in data) || (data.telegramUrl is string && data.telegramUrl.size() <= 500))
+        && data.heroTitle is string && data.heroTitle.size() <= 180
+        && data.heroSubtitle is string && data.heroSubtitle.size() <= 180
+        && data.heroDescription is string && data.heroDescription.size() <= 400
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateSettings(data) {
+      return data.keys().hasAll(['adminNotificationEmail', 'emailNotificationMode', 'updatedAt'])
+        && data.keys().hasOnly(['adminNotificationEmail', 'emailNotificationMode', 'updatedAt'])
+        && data.adminNotificationEmail is string && data.adminNotificationEmail.size() <= 160
+        && data.emailNotificationMode in ['immediate', 'daily_summary', 'both']
+        && data.updatedAt is timestamp;
+    }
+
+    // Connection test document
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Academic Posts
+    match /posts/{postId} {
+      allow get: if isValidId(postId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isAdmin() && isValidId(postId) && isValidPost(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(postId) && isValidPost(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(postId);
+    }
+
+    // Academic Taxonomy
+    match /taxonomy/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if existing().type in ['department', 'program', 'semester', 'subject'];
+      allow create: if isAdmin() && isValidId(itemId) && isValidTaxonomy(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(itemId) && isValidTaxonomy(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // Missing Resource Requests (PII-isolated: admin-only read/update/delete; public create allowed)
+    match /missing_requests/{requestId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(requestId)
+        && isValidMissingRequest(incoming())
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(requestId)
+        && isValidMissingRequest(incoming())
+        && incoming().requestCode == existing().requestCode
+        && incoming().fingerprint == existing().fingerprint
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'emailStatus', 'emailError', 'fulfilledPostId', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(requestId);
+    }
+
+    // PII-free duplicate detection summary
+    match /request_summaries/{fingerprint} {
+      allow get: if isValidId(fingerprint);
+      allow create: if isValidId(fingerprint)
+        && isValidRequestSummary(incoming(), fingerprint)
+        && incoming().count == 1
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(fingerprint)
+        && isValidRequestSummary(incoming(), fingerprint)
+        && (
+          (isAdmin() && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt'])
+            && incoming().count == existing().count + 1
+            && incoming().updatedAt == request.time
+          )
+        );
+      allow delete: if isAdmin() && isValidId(fingerprint);
+    }
+
+    // Website settings (public vs private split)
+    match /settings/site {
+      allow get: if true;
+      allow create, update: if isAdmin() && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time;
+    }
+
+    match /settings/private {
+      allow get: if isAdmin();
+      allow create, update: if isAdmin() && isValidPrivateSettings(incoming()) && incoming().updatedAt == request.time;
+    }
+
+    // Admin registry
+    match /admins/{uid} {
+      allow get: if isVerified() && (request.auth.uid == uid || isAdmin());
+      allow list, create, update, delete: if isAdmin() && isValidId(uid);
+    }
+  }
+}
