@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gcufKnowledgeTreeCatalog version="1.0" university="Government College University Faisalabad">
+  <metadata>
+    <siteName>GCUF Knowledge Tree</siteName>
+    <tagline>Learn • Prepare • Excel</tagline>
+    <brandStatement>Your Complete Academic Resource Hub.</brandStatement>
+    <whatsappChannel>https://whatsapp.com/channel/0029Vb6hhfaFy729BuK3OT25</whatsappChannel>
+    <exportDate>2026-12-15</exportDate>
+  </metadata>
+  <categories>
+    <category code="notes" name="Quality Notes" description="Organized lecture notes and semester packs" />
+    <category code="past_papers" name="Past Papers" description="Previous semester question papers" />
+    <category code="results" name="Results &amp; Updates" description="Official result schedules and exam notices" />
+    <category code="scholarships" name="Scholarships" description="Merit and need-based scholarships" />
+    <category code="admissions" name="Admissions" description="Undergraduate and postgraduate admissions" />
+  </categories>
+  <academics>
+    <hierarchy>
+      <department name="Computer Science &amp; Information Technology">
+        <degreeProgram name="BS Computer Science (BSCS)">
+          <semester label="1st Semester">
+            <subject name="ICT &amp; Programming Fundamentals" />
+          </semester>
+          <semester label="6th Semester">
+            <subject name="Artificial Intelligence &amp; Data Structures" />
+          </semester>
+        </degreeProgram>
+      </department>
+      <department name="Economics">
+        <degreeProgram name="BS Economics">
+          <semester label="6th Semester">
+            <subject name="Development Economics &amp; Econometrics" />
+          </semester>
+        </degreeProgram>
+      </department>
+    </hierarchy>
+  </academics>
+</gcufKnowledgeTreeCatalog>

@@ -7,6 +7,8 @@ import {
   X,
   ChevronDown,
   ShieldCheck,
+  UserPlus,
+  MessageCircle,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo.tsx';
 import { usePortal } from '../context/PortalContext.tsx';
@@ -59,7 +61,18 @@ export function Header({ route, onNavigate }: HeaderProps) {
             <span>Prepared by GCUF Knowledge Tree</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            {siteSettings.whatsappChannelUrl && (
+              <a
+                href={siteSettings.whatsappChannelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#078B4C] hover:bg-[#06723e] text-white font-bold text-[11px] transition-colors"
+              >
+                <MessageCircle className="w-3 h-3 text-[#FFC928]" />
+                <span>Follow WhatsApp Channel</span>
+              </a>
+            )}
             <button
               type="button"
               onClick={() => navigateAndClose({ view: 'about' })}
@@ -154,7 +167,7 @@ export function Header({ route, onNavigate }: HeaderProps) {
           </button>
         </form>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={toggleDarkMode}
