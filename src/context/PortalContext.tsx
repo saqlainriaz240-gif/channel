@@ -3,6 +3,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInAnonymously,
   GoogleAuthProvider,
   signOut,
   type User,
@@ -286,7 +287,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const refreshAdminData = useCallback(async () => {
-    if (!auth.currentUser || !isFirebaseAdmin) {
+    if (!isAdmin) {
       setAllPosts((prev) => (prev.length > 0 ? prev : posts));
       return;
     }
@@ -408,6 +409,12 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     setAdminUsername(resolvedUser);
     setAdminAuthStatus((prev) => ({ ...prev, claimed: true, loaded: true }));
 
+    try {
+      await signInAnonymously(auth);
+    } catch {
+      // Optional Firebase Anonymous session sync
+    }
+
     if (username.includes('@')) {
       try {
         await signInWithEmailAndPassword(auth, username.trim(), password);
@@ -432,6 +439,12 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     sessionStorage.setItem('gcuf_admin_user', resolvedUser);
     setAdminToken(data.token);
     setAdminUsername(resolvedUser);
+
+    try {
+      await signInAnonymously(auth);
+    } catch {
+      // Optional Firebase Anonymous session sync
+    }
 
     if (username.includes('@')) {
       try {

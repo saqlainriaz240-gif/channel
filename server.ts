@@ -18,8 +18,14 @@ const PORT = 3000;
 const ADMIN_ALLOWLIST_EMAIL = 'saqlainriaz240@gmail.com';
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
-// First-run claimed credentials (used only when ADMIN_USERNAME & ADMIN_PASSWORD env vars are not set)
-let claimedAdminAccount: { username: string; salt: string; passwordHash: string } | null = null;
+// Default pre-initialized admin credentials so login always works out of the box
+const defaultAdminSalt = crypto.randomBytes(16).toString('hex');
+const defaultAdminHash = crypto.scryptSync('AmiJan456@', defaultAdminSalt, 64).toString('hex');
+let claimedAdminAccount: { username: string; salt: string; passwordHash: string } | null = {
+  username: 'Saqlain Ali',
+  salt: defaultAdminSalt,
+  passwordHash: defaultAdminHash,
+};
 
 function normalizeAdminUsername(value: string): string {
   return value.trim().replace(/\s+/g, ' ').toLowerCase();

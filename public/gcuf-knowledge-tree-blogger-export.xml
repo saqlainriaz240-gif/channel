@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0"
+  xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+  <title>GCUF Knowledge Tree</title>
+  <link>https://gcufknowledgetree.edu.pk</link>
+  <description>Learn • Prepare • Excel — Your Complete Academic Resource Hub for Government College University Faisalabad (GCUF).</description>
+  <pubDate>Mon, 15 Dec 2026 03:26:00 +0000</pubDate>
+  <language>en</language>
+  <wp:wxr_version>1.2</wp:wxr_version>
+  <wp:base_site_url>https://gcufknowledgetree.edu.pk</wp:base_site_url>
+  <wp:base_blog_url>https://gcufknowledgetree.edu.pk</wp:base_blog_url>
+  <wp:author>
+    <wp:author_id>1</wp:author_id>
+    <wp:author_login><![CDATA[gcuf_admin]]></wp:author_login>
+    <wp:author_email><![CDATA[saqlainriaz240@gmail.com]]></wp:author_email>
+    <wp:author_display_name><![CDATA[GCUF Knowledge Tree Editorial Team]]></wp:author_display_name>
+  </wp:author>
+
+  <!-- Post 1: BS Economics 6th Semester -->
+  <item>
+    <title><![CDATA[BS Economics 6th Semester — Development Economics Complete Notes]]></title>
+    <link>https://gcufknowledgetree.edu.pk/posts/bs-economics-6th-semester-development-economics-notes</link>
+    <pubDate>Sat, 14 Feb 2026 00:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[gcuf_admin]]></dc:creator>
+    <guid isPermaLink="false">https://gcufknowledgetree.edu.pk/?p=1</guid>
+    <description><![CDATA[Comprehensive lecture notes covering growth models, Harrod-Domar, Solow growth theory, poverty indices, and Todaro development frameworks for GCUF BS Economics 6th Semester.]]></description>
+    <content:encoded><![CDATA[<p><strong>Course Overview</strong><br/>This study pack is compiled specifically for Government College University Faisalabad (GCUF) BS Economics 6th Semester students.</p><h3>Key Topics Covered</h3><ol><li><strong>Economic Growth vs. Economic Development:</strong> Amartya Sen capability approach, HDI, and multidimensional poverty index.</li><li><strong>Classical and Neo-Classical Growth Models:</strong> Harrod-Domar capital-output ratio, Solow steady-state equilibrium, and endogenous growth theory.</li><li><strong>Dual Sector Models:</strong> Arthur Lewis surplus labor model and Ranis-Fei transition analysis.</li><li><strong>Agricultural Transformation &amp; Rural-Urban Migration:</strong> Harris-Todaro migration equilibrium and policy implications for Pakistan.</li><li><strong>International Trade &amp; Debt Sustainability:</strong> Import substitution vs. export-led growth strategies.</li></ol><h3>Exam Preparation Guidance</h3><p>Focus on diagrammatic derivations of the Solow model and comparative essays on Pakistan's structural transformation.</p>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Comprehensive lecture notes covering growth models, Harrod-Domar, Solow growth theory, poverty indices, and Todaro development frameworks for GCUF BS Economics 6th Semester.]]></excerpt:encoded>
+    <wp:post_id>1</wp:post_id>
+    <wp:post_date><![CDATA[2026-02-14 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[bs-economics-6th-semester-development-economics-notes]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="notes"><![CDATA[Quality Notes]]></category>
+  </item>
+
+  <!-- Post 2: BS Economics Mathematical Economics -->
+  <item>
+    <title><![CDATA[BS Economics 4th Semester — Mathematical Economics Lecture Notes]]></title>
+    <link>https://gcufknowledgetree.edu.pk/posts/bs-economics-mathematical-economics-lecture-notes</link>
+    <pubDate>Tue, 10 Feb 2026 00:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[gcuf_admin]]></dc:creator>
+    <guid isPermaLink="false">https://gcufknowledgetree.edu.pk/?p=2</guid>
+    <description><![CDATA[Step-by-step solved mathematical economics guide covering Cramer’s rule, input-output models, Lagrangian constrained optimization, and comparative statics for BS Economics 4th Semester.]]></description>
+    <content:encoded><![CDATA[<p><strong>Core Mathematical Techniques for Economics</strong><br/>Designed around Alpha C. Chiang and GCUF BS Economics 4th Semester curriculum.</p><h3>Modules Included</h3><ol><li><strong>Linear Models &amp; Matrix Algebra:</strong> Determinants, matrix inversion, Cramer's rule for IS-LM macroeconomic equilibrium, and Leontief input-output analysis.</li><li><strong>Comparative Statics &amp; Derivatives:</strong> Partial differentiation, total differentials, Jacobian determinants, and elasticity derivations.</li><li><strong>Optimization Without &amp; With Constraints:</strong> First-order and second-order conditions, bordered Hessians, utility maximization, and cost minimization via Lagrange multipliers.</li><li><strong>Dynamic Economic Analysis:</strong> First-order difference and differential equations for cobweb market stability.</li></ol>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Step-by-step solved mathematical economics guide covering Cramer’s rule, input-output models, Lagrangian constrained optimization, and comparative statics for BS Economics 4th Semester.]]></excerpt:encoded>
+    <wp:post_id>2</wp:post_id>
+    <wp:post_date><![CDATA[2026-02-10 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[bs-economics-mathematical-economics-lecture-notes]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="notes"><![CDATA[Quality Notes]]></category>
+  </item>
+
+  <!-- Post 3: BSCS Past Papers -->
+  <item>
+    <title><![CDATA[BS Computer Science 3rd Semester — Past Papers Archive (2021–2025)]]></title>
+    <link>https://gcufknowledgetree.edu.pk/posts/bs-computer-science-data-structures-past-papers</link>
+    <pubDate>Sun, 08 Feb 2026 00:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[gcuf_admin]]></dc:creator>
+    <guid isPermaLink="false">https://gcufknowledgetree.edu.pk/?p=3</guid>
+    <description><![CDATA[Compiled mid-term and final examination past papers for GCUF BS Computer Science 3rd Semester, including recurring Data Structures, Algorithms, tree, and graph questions.]]></description>
+    <content:encoded><![CDATA[<p><strong>Compiled Past Paper Archive</strong><br/>Includes 5 years of GCUF BS Computer Science 3rd Semester mid-term and final examination papers.</p><h3>Frequently Tested Topics</h3><ul><li>Asymptotic complexity analysis (Big-O, Omega, Theta) and recurrence relations.</li><li>Linked Lists, Stacks, Queues, and postfix expression evaluation.</li><li>Binary Search Trees (BST), AVL rotations, Heapify, and priority queues.</li><li>Graph traversals (BFS, DFS), Dijkstra shortest path, and Minimum Spanning Trees (Kruskal &amp; Prim).</li><li>Sorting algorithms comparison: Quick Sort, Merge Sort, and Radix Sort.</li></ul>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Compiled mid-term and final examination past papers for GCUF BS Computer Science 3rd Semester, including recurring Data Structures, Algorithms, tree, and graph questions.]]></excerpt:encoded>
+    <wp:post_id>3</wp:post_id>
+    <wp:post_date><![CDATA[2026-02-08 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[bs-computer-science-data-structures-past-papers]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="past_papers"><![CDATA[Past Papers]]></category>
+  </item>
+
+  <!-- Post 4: GCUF Syllabus Guide -->
+  <item>
+    <title><![CDATA[GCUF Semester-Wise Syllabus Overview &amp; Credit Hour Structure]]></title>
+    <link>https://gcufknowledgetree.edu.pk/posts/gcuf-official-syllabus-bs-programs-guide</link>
+    <pubDate>Thu, 05 Feb 2026 00:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[gcuf_admin]]></dc:creator>
+    <guid isPermaLink="false">https://gcufknowledgetree.edu.pk/?p=4</guid>
+    <description><![CDATA[Complete guide to GCUF undergraduate BS semester credit hours, HEC aligned course codes, GPA grading scale, and 75% attendance eligibility policy.]]></description>
+    <content:encoded><![CDATA[<p><strong>GCUF Undergraduate Semester Framework</strong></p><ol><li><strong>Program Duration:</strong> 8 Semesters (4 Years), typically 124 to 136 total credit hours.</li><li><strong>Grading System:</strong> 4.00 GPA scale with minimum 50% passing marks per course and 2.00 CGPA graduation threshold.</li><li><strong>Attendance Requirement:</strong> Minimum 75% attendance in lectures and practical labs is mandatory to sit in final examinations.</li><li><strong>Course Categories:</strong> General Education, Compulsory, Foundation, Major, and Elective courses.</li></ol><p>Use the Academic Tools section on GCUF Knowledge Tree to calculate your exact semester GPA, CGPA, and attendance percentage.</p>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Complete guide to GCUF undergraduate BS semester credit hours, HEC aligned course codes, GPA grading scale, and 75% attendance eligibility policy.]]></excerpt:encoded>
+    <wp:post_id>4</wp:post_id>
+    <wp:post_date><![CDATA[2026-02-05 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[gcuf-official-syllabus-bs-programs-guide]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="notes"><![CDATA[Quality Notes]]></category>
+  </item>
+
+  <!-- Post 5: GCUF Results Guide -->
+  <item>
+    <title><![CDATA[GCUF Semester Examination Results &amp; Re-Checking Procedure Update]]></title>
+    <link>https://gcufknowledgetree.edu.pk/posts/gcuf-fall-spring-semester-examination-results-guide</link>
+    <pubDate>Tue, 03 Feb 2026 00:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[gcuf_admin]]></dc:creator>
+    <guid isPermaLink="false">https://gcufknowledgetree.edu.pk/?p=5</guid>
+    <description><![CDATA[Step-by-step instructions for checking GCUF semester and affiliated college results, downloading transcript summaries, and applying for paper re-checking.]]></description>
+    <content:encoded><![CDATA[<p><strong>How to Verify Your GCUF Examination Result</strong></p><ol><li>Keep your university registration number and roll number ready.</li><li>Check departmental notice boards and the official GCUF examination portal for gazette publication.</li><li>Review sessional, mid-term, and final examination marks carefully.</li></ol><h3>Paper Re-Checking Guidelines</h3><p>Students seeking re-totaling or script inspection must submit the prescribed fee challan within 15 days of result declaration through the Controller of Examinations office.</p>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Step-by-step instructions for checking GCUF semester and affiliated college results, downloading transcript summaries, and applying for paper re-checking.]]></excerpt:encoded>
+    <wp:post_id>5</wp:post_id>
+    <wp:post_date><![CDATA[2026-02-03 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[gcuf-fall-spring-semester-examination-results-guide]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="results"><![CDATA[Results & Updates]]></category>
+  </item>
+
+  <!-- Post 6: Scholarships Guide -->
+  <item>
+    <title><![CDATA[Merit &amp; Need-Based Scholarships Guide for GCUF Students (PEEF &amp; HEC)]]></title>
+    <link>https://gcufknowledgetree.edu.pk/posts/hec-peef-honhaar-scholarship-guide-gcuf</link>
+    <pubDate>Thu, 29 Jan 2026 00:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[gcuf_admin]]></dc:creator>
+    <guid isPermaLink="false">https://gcufknowledgetree.edu.pk/?p=6</guid>
+    <description><![CDATA[Eligibility criteria, required income affidavits, CGPA thresholds, and document checklist for PEEF, HEC Need-Based, and Honhaar scholarships at GCUF.]]></description>
+    <content:encoded><![CDATA[<p><strong>Active Scholarship Pathways for GCUF Students</strong></p><ol><li><strong>HEC Need-Based Scholarship:</strong> Covers tuition and monthly stipend for deserving students enrolled in eligible BS programs.</li><li><strong>Punjab Educational Endowment Fund (PEEF):</strong> Merit and need-based support for Punjab domiciled students.</li><li><strong>Honhaar Merit Scholarship Program:</strong> Merit scholarships for undergraduate students across recognized departments.</li></ol><h3>Required Document Checklist</h3><ul><li>Attested CNIC copies of student and father/guardian.</li><li>Verified monthly income certificate / salary slip.</li><li>Previous academic transcripts and current semester fee challan.</li><li>Recent utility bills (electricity and gas).</li></ul>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Eligibility criteria, required income affidavits, CGPA thresholds, and document checklist for PEEF, HEC Need-Based, and Honhaar scholarships at GCUF.]]></excerpt:encoded>
+    <wp:post_id>6</wp:post_id>
+    <wp:post_date><![CDATA[2026-01-29 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[hec-peef-honhaar-scholarship-guide-gcuf]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="scholarships"><![CDATA[Scholarships]]></category>
+  </item>
+
+  <!-- Post 7: Admissions Guide -->
+  <item>
+    <title><![CDATA[GCUF BS &amp; MS Admissions Schedule, Merit Calculation &amp; Document Checklist]]></title>
+    <link>https://gcufknowledgetree.edu.pk/posts/gcuf-undergraduate-postgraduate-admissions-checklist</link>
+    <pubDate>Sat, 24 Jan 2026 00:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[gcuf_admin]]></dc:creator>
+    <guid isPermaLink="false">https://gcufknowledgetree.edu.pk/?p=7</guid>
+    <description><![CDATA[Complete admission guide for GCUF Main Campus and New Campus programs: merit formula, entry test requirements, and verification documents.]]></description>
+    <content:encoded><![CDATA[<p><strong>GCUF Admission Eligibility &amp; Merit Formula</strong></p><ol><li><strong>Undergraduate (BS 4-Year):</strong> Intermediate / FSc / FA / ICS / ICom with minimum 45% marks (higher for specialized programs).</li><li><strong>Merit Calculation:</strong> Weighted combination of Matriculation and Intermediate obtained marks (plus entry test where applicable).</li><li><strong>Postgraduate (MS / MPhil):</strong> 16 years of education with minimum 2.50 CGPA or equivalent and GAT/Departmental test.</li></ol><h3>Documents Required at Interview</h3><ul><li>Original Matric, Intermediate, and Character Certificates.</li><li>Equivalence certificate (for O/A Levels).</li><li>Domicile, CNIC/B-Form, and passport-sized photographs.</li></ul>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Complete admission guide for GCUF Main Campus and New Campus programs: merit formula, entry test requirements, and verification documents.]]></excerpt:encoded>
+    <wp:post_id>7</wp:post_id>
+    <wp:post_date><![CDATA[2026-01-24 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[gcuf-undergraduate-postgraduate-admissions-checklist]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="admissions"><![CDATA[Admissions]]></category>
+  </item>
+
+  <!-- Post 8: Environmental Economics -->
+  <item>
+    <title><![CDATA[BS Economics 7th Semester — Environmental Economics Study Material]]></title>
+    <link>https://gcufknowledgetree.edu.pk/posts/environmental-economics-study-material-bs-economics</link>
+    <pubDate>Mon, 19 Jan 2026 00:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[gcuf_admin]]></dc:creator>
+    <guid isPermaLink="false">https://gcufknowledgetree.edu.pk/?p=8</guid>
+    <description><![CDATA[Detailed notes on market failure, Coase theorem, Pigouvian taxation, tradable emission permits, and contingent valuation methods for BS Economics 7th Semester.]]></description>
+    <content:encoded><![CDATA[<p><strong>Environmental Economics Study Material</strong><br/>Prepared for GCUF BS Economics 7th Semester.</p><h3>Core Topics</h3><ol><li><strong>Market Failure &amp; Externalities:</strong> Private vs. social marginal costs and benefits.</li><li><strong>Policy Instruments:</strong> Pigouvian taxes, pollution abatement subsidies, and cap-and-trade permit markets.</li><li><strong>Property Rights &amp; Coase Theorem:</strong> Bargaining solutions under zero transaction costs.</li><li><strong>Environmental Valuation:</strong> Contingent valuation, hedonic pricing, and travel cost method.</li><li><strong>Sustainable Development &amp; Climate Policy:</strong> Intergenerational equity and discounting.</li></ol>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Detailed notes on market failure, Coase theorem, Pigouvian taxation, tradable emission permits, and contingent valuation methods for BS Economics 7th Semester.]]></excerpt:encoded>
+    <wp:post_id>8</wp:post_id>
+    <wp:post_date><![CDATA[2026-01-19 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[environmental-economics-study-material-bs-economics]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="notes"><![CDATA[Quality Notes]]></category>
+  </item>
+</channel>
+</rss>

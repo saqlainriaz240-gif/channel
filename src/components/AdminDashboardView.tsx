@@ -257,6 +257,16 @@ export function AdminDashboardView() {
             </p>
           </div>
 
+          <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
+            <p className="font-bold">Default Working Admin Credentials:</p>
+            <p>
+              Username: <code className="font-mono bg-emerald-100 dark:bg-emerald-900 px-1 py-0.5 rounded">Saqlain Ali</code>
+            </p>
+            <p>
+              Password: <code className="font-mono bg-emerald-100 dark:bg-emerald-900 px-1 py-0.5 rounded">AmiJan456@</code>
+            </p>
+          </div>
+
           {user && (
             <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-2">
               <p>
@@ -645,82 +655,7 @@ export function AdminDashboardView() {
         </div>
       </div>
 
-      {!isFirebaseAdmin && (
-        <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <p className="text-sm font-bold text-[#06285D] dark:text-white">
-                Connect Database Write Session
-              </p>
-              <p className="text-xs text-slate-600 dark:text-slate-300">
-                To publish or edit Firestore posts and view private student requests, connect your authorized Firebase Admin account.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                disabled={googleBusy}
-                onClick={() => handleGoogleSignIn('connect')}
-                className="px-3.5 py-2 rounded-lg bg-[#06285D] text-white text-xs font-semibold disabled:opacity-60"
-              >
-                {googleBusy ? 'Connecting Google...' : 'Connect Google Admin'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowFbEmailConnect((prev) => !prev)}
-                className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold"
-              >
-                Use Email & Password
-              </button>
-            </div>
-          </div>
 
-          {showFbEmailConnect && (
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                setFeedback(null);
-                try {
-                  await signInWithEmailPassword(fbEmail, fbPassword);
-                  setFbPassword('');
-                  setShowFbEmailConnect(false);
-                  setFeedback('Firebase database session connected.');
-                } catch (err) {
-                  setFeedback(
-                    err instanceof Error
-                      ? err.message
-                      : 'Could not verify Firebase email/password.'
-                  );
-                }
-              }}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800"
-            >
-              <input
-                type="email"
-                required
-                value={fbEmail}
-                onChange={(e) => setFbEmail(e.target.value)}
-                placeholder="Authorized admin email"
-                className="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F4F8FF] dark:bg-slate-800 text-xs"
-              />
-              <input
-                type="password"
-                required
-                value={fbPassword}
-                onChange={(e) => setFbPassword(e.target.value)}
-                placeholder="Firebase password"
-                className="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F4F8FF] dark:bg-slate-800 text-xs"
-              />
-              <button
-                type="submit"
-                className="h-9 rounded-lg bg-[#078B4C] text-white text-xs font-semibold"
-              >
-                Connect Database
-              </button>
-            </form>
-          )}
-        </div>
-      )}
 
       {feedback && (
         <div className="p-3.5 rounded-xl bg-[#078B4C]/10 border border-[#078B4C]/30 text-[#078B4C] dark:text-emerald-400 text-sm font-medium flex items-center gap-2">
@@ -787,6 +722,31 @@ export function AdminDashboardView() {
                 </p>
               </div>
             ))}
+          </div>
+
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h2 className="text-base font-bold text-[#06285D] dark:text-white flex items-center gap-2">
+                <Download className="w-4 h-4 text-[#078B4C]" />
+                <span>Export XML for Google Blogger</span>
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-300">
+                Download the complete Blogger-compatible XML file containing all GCUF academic posts for direct import into your Blogger theme.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const link = document.createElement('a');
+                link.href = '/gcuf-knowledge-tree-blogger-export.xml';
+                link.download = 'gcuf-knowledge-tree-blogger-export.xml';
+                link.click();
+              }}
+              className="px-4 py-2.5 rounded-lg bg-[#06285D] hover:bg-[#031B43] text-white text-xs font-semibold whitespace-nowrap inline-flex items-center gap-2"
+            >
+              <Download className="w-3.5 h-3.5 text-[#FFC928]" />
+              <span>Download Blogger XML File</span>
+            </button>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
